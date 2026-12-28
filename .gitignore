@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Database files
+*.db
+
+# Backup files
+*.backup
+
+# Environment variables
+.env
+
+# Logs
+*.log

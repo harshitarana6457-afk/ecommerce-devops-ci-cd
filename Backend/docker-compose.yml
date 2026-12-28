@@ -1,0 +1,14 @@
+services:
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: ecommerce-backend
+    ports:
+      - "5002:5001"
+    volumes:
+      - ecommerce-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  ecommerce-data:

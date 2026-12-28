@@ -1,0 +1,25 @@
+{
+  "name": "ecommerce-devops-ci-cd",
+  "version": "1.0.0",
+  "description": "This project demonstrates an end-to-end DevOps CI/CD pipeline for a multi-service E-Commerce application using Docker, Jenkins, Nginx, Linux, and AWS fundamentals.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harshitarana6457-afk/ecommerce-devops-ci-cd.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/harshitarana6457-afk/ecommerce-devops-ci-cd/issues"
+  },
+  "homepage": "https://github.com/harshitarana6457-afk/ecommerce-devops-ci-cd#readme",
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
+  }
+}

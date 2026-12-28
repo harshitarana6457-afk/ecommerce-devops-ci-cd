@@ -1,1 +1,47 @@
-<h1>E-Commerce Frontend Running</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Store</title>
+</head>
+<body>
+
+    <h1>My E-Commerce Store</h1>
+
+    <h2>Products</h2>
+
+    <div id="products">
+        Loading products...
+    </div>
+
+    <script>
+        async function loadProducts() {
+            try {
+                const response = await fetch("http://localhost:5002/products");
+                const result = await response.json();
+
+                const container = document.getElementById("products");
+                container.innerHTML = "";
+
+                result.data.forEach(product => {
+                    const item = document.createElement("div");
+                    item.innerHTML = `
+                        <h3>${product.name}</h3>
+                        <p>Price: ₹${product.price}</p>
+                        <p>Category: ${product.category}</p>
+                    `;
+                    container.appendChild(item);
+                });
+            } catch (error) {
+                document.getElementById("products").textContent =
+                    "Unable to load products.";
+                console.error(error);
+            }
+        }
+
+        loadProducts();
+    </script>
+
+</body>
+</html>
