@@ -1,10 +1,9 @@
 pipeline {
     agent any
 
-
-tools {
-    nodejs 'NodeJS-22'
-}
+    tools {
+        nodejs 'NodeJS-22'
+    }
 
     stages {
         stage('Checkout') {
@@ -25,7 +24,7 @@ tools {
             }
         }
 
- stage('Check Node.js Environment') {
+        stage('Check Node.js Environment') {
             steps {
                 echo 'Checking Node.js and npm...'
                 sh 'node --version'
@@ -33,11 +32,13 @@ tools {
             }
         }
 
-     stage('Install Backend Dependencies') {
-    steps {
-        echo 'Installing backend dependencies...'
-        dir('Backend') {
-            sh 'npm ci'
+        stage('Install Backend Dependencies') {
+            steps {
+                echo 'Installing backend dependencies...'
+                dir('Backend') {
+                    sh 'npm ci'
+                }
+            }
         }
     }
 }
