@@ -32,5 +32,12 @@ tools {
                 sh 'npm --version'
             }
         }
+
+     stage('Install Backend Dependencies') {
+    steps {
+        echo 'Installing backend dependencies...'
+        dir('Backend') {
+            sh 'npm ci'
+        }
     }
 }
