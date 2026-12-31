@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Source code checked out from GitHub'
+                sh 'pwd'
+                sh 'ls -la'
+            }
+        }
+
+        stage('Verify Project Files') {
+            steps {
+                echo 'Checking project structure...'
+                sh 'test -f Backend/package.json'
+                sh 'test -f frontend/index.html'
+                sh 'test -f docker-compose.yml'
+                echo 'Project files verified successfully!'
+            }
+        }
+    }
+}
