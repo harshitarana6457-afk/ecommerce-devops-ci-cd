@@ -19,5 +19,13 @@ pipeline {
                 echo 'Project files verified successfully!'
             }
         }
+
+ stage('Check Node.js Environment') {
+            steps {
+                echo 'Checking Node.js and npm...'
+                sh 'node --version'
+                sh 'npm --version'
+            }
+        }
     }
 }
