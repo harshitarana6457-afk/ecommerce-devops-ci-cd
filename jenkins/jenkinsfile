@@ -6,6 +6,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Source code checked out from GitHub'
@@ -17,9 +18,11 @@ pipeline {
         stage('Verify Project Files') {
             steps {
                 echo 'Checking project structure...'
+
                 sh 'test -f Backend/package.json'
                 sh 'test -f frontend/index.html'
                 sh 'test -f docker-compose.yml'
+
                 echo 'Project files verified successfully!'
             }
         }
@@ -27,6 +30,7 @@ pipeline {
         stage('Check Node.js Environment') {
             steps {
                 echo 'Checking Node.js and npm...'
+
                 sh 'node --version'
                 sh 'npm --version'
             }
@@ -35,8 +39,19 @@ pipeline {
         stage('Install Backend Dependencies') {
             steps {
                 echo 'Installing backend dependencies...'
+
                 dir('Backend') {
                     sh 'npm ci'
+                }
+            }
+        }
+
+        stage('Run Backend Tests') {
+            steps {
+                echo 'Running backend automated tests...'
+
+                dir('Backend') {
+                    sh 'npm test'
                 }
             }
         }
