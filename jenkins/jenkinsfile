@@ -58,5 +58,50 @@ pipeline {
                 echo 'Docker image built successfully!'
             }
         }
+
+        stage('Deployment Health Verification') {
+            steps {
+                echo 'Starting deployment health verification...'
+
+                sh '''
+                    set -eu
+
+                    CONTAINER_NAME="ecommerce-backend-ci-${BUILD_NUMBER}"
+
+                    docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true
+
+                    docker run -d \
+                        --name "$CONTAINER_NAME" \
+                        "ecommerce-backend:${BUILD_NUMBER}"
+
+                    trap 'docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true' EXIT
+
+                    echo "Waiting for application health..."
+
+                    for attempt in $(seq 1 30); do
+                        STATUS=$(docker inspect \
+                            --format='{{.State.Health.Status}}' \
+                            "$CONTAINER_NAME" 2>/dev/null || true)
+
+                        if [ "$STATUS" = "healthy" ]; then
+                            echo "Deployment health verification passed!"
+                            exit 0
+                        fi
+
+                        if [ "$STATUS" = "unhealthy" ]; then
+                            docker logs "$CONTAINER_NAME"
+                            echo "Deployment health verification failed!"
+                            exit 1
+                        fi
+
+                        sleep 2
+                    done
+
+                    docker logs "$CONTAINER_NAME"
+                    echo "Application did not become healthy within 60 seconds."
+                    exit 1
+                '''
+            }
+        }
     }
 }
