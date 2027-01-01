@@ -10,6 +10,16 @@ app.use(cors({
 }));
 
 app.use(express.json());
+app.use((err, req, res, next) => {
+  if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+    return res.status(400).json({
+      status: "error",
+      message: "Invalid JSON format"
+    });
+  }
+
+  next(err);
+});
 
 // Health API
 app.get("/health", (req, res) => {
@@ -243,6 +253,26 @@ app.delete("/products/:id", (req, res) => {
       });
     }
   );
+});
+
+
+// Handle unknown API routes
+app.use((req, res) => {
+  res.status(404).json({
+    status: "error",
+    message: "API route not found"
+  });
+});
+
+
+// Centralized error handler
+app.use((err, req, res, next) => {
+  console.error("Unexpected server error:", err.message);
+
+  res.status(500).json({
+    status: "error",
+    message: "Internal server error"
+  });
 });
 
 // Start server

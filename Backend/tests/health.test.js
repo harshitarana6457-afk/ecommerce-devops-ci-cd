@@ -204,6 +204,14 @@ describe("API Tests", () => {
 
     expect(response.status).toBe(400);
   });
+
+ test("GET unknown route should return custom 404 response", async () => {
+  const response = await request(app).get("/unknown-route");
+
+  expect(response.status).toBe(404);
+  expect(response.body.status).toBe("error");
+  expect(response.body.message).toBe("API route not found");
+}); 
 test("PUT /products/:id should reject a negative price", async () => {
     const createResponse = await request(app)
       .post("/products")
@@ -224,4 +232,15 @@ test("PUT /products/:id should reject a negative price", async () => {
       });
    expect(response.status).toBe(400);
   });   
+});
+
+test("POST /products should reject malformed JSON", async () => {
+  const response = await request(app)
+    .post("/products")
+    .set("Content-Type", "application/json")
+    .send('{"name":"Laptop","price":55000,');
+
+  expect(response.status).toBe(400);
+  expect(response.body.status).toBe("error");
+  expect(response.body.message).toBe("Invalid JSON format");
 });
