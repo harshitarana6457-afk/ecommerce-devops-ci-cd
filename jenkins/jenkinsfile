@@ -63,12 +63,5 @@ pipeline {
                 echo 'Docker image built successfully!'
             }
         }
-        
-        stage('Build Backend Docker Image') {
-            steps {
-                echo 'Building backend Docker image...'
 
-                sh 'docker build -t ecommerce-backend:${BUILD_NUMBER} ./Backend'
-
-                echo 'Docker image built successfully!
             
