@@ -103,5 +103,31 @@ pipeline {
                 '''
             }
         }
+
+        stage('Rollback Verification') {
+            steps {
+                echo 'Verifying previous working deployment...'
+
+                sh '''
+                    set -eu
+
+                    PREVIOUS_CONTAINER="ecommerce-backend-jenkins-test"
+
+                    STATUS=$(docker inspect \
+                        --format='{{.State.Health.Status}}' \
+                        "$PREVIOUS_CONTAINER")
+
+                    echo "Previous deployment status: $STATUS"
+
+                    if [ "$STATUS" != "healthy" ]; then
+                        echo "Previous deployment is not healthy!"
+                        exit 1
+                    fi
+
+                    echo "Previous working deployment is healthy."
+                    echo "Rollback protection verification passed!"
+                '''
+            }
+        }
     }
 }
